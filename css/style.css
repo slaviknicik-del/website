@@ -496,3 +496,18 @@ h2 {
   margin-bottom: 12px;
 }
 
+<<<<<<< HEAD
+=======
+/* На планшетах и телефонах */
+@media (max-width: 900px) {
+  .car {
+    width: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 600px) {
+  .car {
+    width: 100%;
+  }
+}
+>>>>>>> 8fe51980393b701d733a1e7d9c7ea4a41a3cb05b
