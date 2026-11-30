@@ -37,7 +37,7 @@ h2 {
 }
 
 /* =========================
-   КНОПКА
+   КНОПКА (общая)
    ========================= */
 .button {
   display: inline-block;
@@ -106,7 +106,7 @@ h2 {
 }
 
 /* =========================
-   СЕКЦИЯ СЕРВИС (главная)
+   СЕКЦИЯ СЕРВИС
    ========================= */
 .service {
   padding: 70px 0;
@@ -220,7 +220,7 @@ h2 {
 }
 
 /* =========================
-   КАТАЛОГ (новый стиль)
+   КАТАЛОГ + ПОПУЛЯРНЫЕ АВТО
    ========================= */
 .cars {
   padding: 60px 0 80px;
@@ -229,58 +229,64 @@ h2 {
 .cars-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 20px;
 }
 
 .car {
-  width: calc(25% - 18px);
+  width: calc(25% - 15px);
   background: #fff;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
-  padding: 14px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   transition: all 0.3s ease;
 }
 
 .car:hover {
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
 }
 
+/* Картинки — чуть меньше */
 .car img {
   width: 100%;
-  height: 180px;
+  height: 155px;                 /* уменьшил */
   object-fit: cover;
   object-position: center;
   border-radius: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   background: #f3f3f3;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s ease;
 }
 
 .car:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .car h3 {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   line-height: 1.3;
 }
 
 .car p {
   color: #666;
-  font-size: 14px;
-  margin-bottom: 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
 }
 
 .car .price {
   color: #d62828;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   margin-top: auto;
+}
+
+/* Убираем кнопку "Подробнее" везде */
+.car .button {
+  display: none !important;
 }
 
 /* =========================
@@ -288,7 +294,7 @@ h2 {
    ========================= */
 @media (max-width: 1100px) {
   .car {
-    width: calc(33.333% - 16px);
+    width: calc(33.333% - 14px);
   }
 }
 
@@ -303,17 +309,21 @@ h2 {
   }
 
   .car {
-    width: calc(50% - 12px);
+    width: calc(50% - 10px);
+  }
+
+  .car img {
+    height: 150px;
   }
 }
 
 @media (max-width: 600px) {
   .car {
-    width: 100%;
+    width: calc(50% - 10px);   /* 2 в ряд на телефоне */
   }
 
   .car img {
-    height: 200px;
+    height: 130px;             /* ещё меньше на телефоне */
   }
 
   .hero h1 {
@@ -322,5 +332,11 @@ h2 {
 
   .page-banner h1 {
     font-size: 32px;
+  }
+}
+
+@media (max-width: 400px) {
+  .car {
+    width: 100%;
   }
 }
