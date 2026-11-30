@@ -1,4 +1,6 @@
-/* ===== Общие настройки ===== */
+/* =========================
+   ОБЩИЕ НАСТРОЙКИ
+   ========================= */
 * {
   margin: 0;
   padding: 0;
@@ -9,19 +11,19 @@ body {
   font-family: Arial, sans-serif;
   color: #222;
   line-height: 1.5;
+  background: #fff;
 }
 
 a {
   text-decoration: none;
-  color: #222;
+  color: inherit;
 }
 
 img {
-  width: 100%;
+  max-width: 100%;
   display: block;
 }
 
-/* Контейнер: ограничивает ширину и ставит по центру */
 .container {
   width: 1100px;
   max-width: 100%;
@@ -29,61 +31,72 @@ img {
   padding: 0 20px;
 }
 
-h2 {
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 30px;
-}
-
-/* ===== Кнопка ===== */
+/* =========================
+   КНОПКА
+   ========================= */
 .button {
   display: inline-block;
   background: #d62828;
-  color: white;
-  padding: 12px 24px;
+  color: #fff;
+  padding: 12px 28px;
   border-radius: 8px;
-  font-weight: bold;
+  font-weight: 700;
+  transition: background 0.25s ease;
 }
 
-/* ===== Шапка ===== */
+.button:hover {
+  background: #b51f1f;
+}
+
+/* =========================
+   ШАПКА
+   ========================= */
 .header {
-  padding: 15px 0;
-  border-bottom: 1px solid #ddd;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
 }
 
 .header-inner {
-  display: flex;                  /* элементы в ряд */
-  align-items: center;            /* по центру по вертикали */
-  justify-content: space-between; /* равномерно по ширине */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .logo {
   font-size: 26px;
-  font-weight: bold;
+  font-weight: 700;
   color: #d62828;
 }
 
 .menu a {
-  margin-right: 20px;
+  margin-right: 22px;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  color: #d62828;
 }
 
 .menu {
-  margin-right: 30px;   /* отступ между меню и кнопкой "Записаться" */
+  margin-right: 20px;
 }
 
-/* ===== Баннер ===== */
+/* =========================
+   ГЛАВНЫЙ БАННЕР (HERO)
+   ========================= */
 .hero {
-  background: white;               /* белый фон */
-  padding: 110px 0;
-  text-align: center;              /* весь текст по центру */
-  border-bottom: 1px solid #eee;   /* тонкая линия снизу */
+  padding: 100px 0;
+  text-align: center;
+  border-bottom: 1px solid #eee;
 }
 
 .hero h1 {
   font-size: 48px;
   line-height: 1.2;
-  max-width: 800px;                /* ограничиваем ширину заголовка */
-  margin: 0 auto 20px;             /* auto по бокам = по центру */
+  max-width: 800px;
+  margin: 0 auto 20px;
 }
 
 .hero p {
@@ -94,354 +107,31 @@ h2 {
 }
 
 .hero .button {
-  padding: 16px 40px;              /* кнопка побольше */
+  padding: 16px 42px;
   font-size: 16px;
 }
 
-/* ===== Автомобили ===== */
-.cars {
-  padding: 60px 0;
-}
-
-.cars-list {
-  display: flex;
-  gap: 20px;
-}
-
-.car {
-  width: 25%;               /* 4 карточки = 100% */
-  border: 1px solid #ddd;
-  padding: 15px;
-  border-radius: 10px;
-}
-
-.car img {
-  height: 160px;
-  object-fit: cover;        /* картинка не растягивается */
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-
-.car p {
-  color: #666;
-  margin-bottom: 10px;
-}
-
-.price {
-  color: #d62828;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-/* ===== Сервис ===== */
-.service {
-  padding: 70px 0;
-  background: white;               /* белый фон */
-  border-top: 1px solid #eee;
-}
-
-.service-inner {
-  display: flex;                   /* текст и фото в ряд */
-  align-items: center;             /* по центру по вертикали */
-  gap: 50px;                       /* расстояние между текстом и фото */
-}
-
-.service-text {
-  width: 50%;                      /* левая половина */
-}
-
-/* Маленькая красная надпись над заголовком */
-.label {
-  color: #d62828;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;             /* расстояние между буквами */
-  margin-bottom: 12px;
-}
-
-.service-text h2 {
-  text-align: left;
-  font-size: 38px;
-  line-height: 1.25;
-  margin-bottom: 20px;
-}
-
-.service-desc {
-  font-size: 17px;
-  color: #555;
-  line-height: 1.6;
-  margin-bottom: 25px;
-}
-
-.service-text ul {
-  list-style: none;
-  margin-bottom: 35px;
-}
-
-/* Каждый пункт списка */
-.service-text li {
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-/* Красная галочка перед пунктом (рисуется через CSS) */
-.service-text li::before {
-  content: "✓";
-  display: inline-block;
-  width: 26px;
-  height: 26px;
-  line-height: 26px;
-  text-align: center;
-  background: #d62828;
-  color: white;
-  border-radius: 50%;              /* круг */
-  font-size: 14px;
-  margin-right: 12px;
-}
-
-.service-photo {
-  width: 50%;                      /* правая половина */
-}
-
-.service-photo img {
-  height: 380px;
-  object-fit: cover;               /* фото не растягивается */
-  border-radius: 12px;
-}
-
-/* ===== Подвал ===== */
-.footer {
-  background: #222;
-  color: white;
-  text-align: center;
-  padding: 30px 0;
-}
- 
-/* дизайн каталога */
-/* ===== Общие настройки ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  color: #222;
-  line-height: 1.5;
-}
-
-a {
-  text-decoration: none;
-  color: #222;
-}
-
-img {
-  width: 100%;
-  display: block;
-}
-
-/* Контейнер: ограничивает ширину и ставит по центру */
-.container {
-  width: 1100px;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-h2 {
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 30px;
-}
-
-/* ===== Кнопка ===== */
-.button {
-  display: inline-block;
-  background: #d62828;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-/* ===== Шапка ===== */
-.header {
-  padding: 15px 0;
-  border-bottom: 1px solid #ddd;
-}
-
-.header-inner {
-  display: flex;                  /* элементы в ряд */
-  align-items: center;            /* по центру по вертикали */
-  justify-content: space-between; /* равномерно по ширине */
-}
-
-.logo {
-  font-size: 26px;
-  font-weight: bold;
-  color: #d62828;
-}
-
-.menu a {
-  margin-right: 20px;
-}
-
-.menu {
-  margin-right: 30px;   /* отступ между меню и кнопкой "Записаться" */
-}
-
-/* ===== Баннер ===== */
-.hero {
-  background: white;               /* белый фон */
-  padding: 110px 0;
-  text-align: center;              /* весь текст по центру */
-  border-bottom: 1px solid #eee;   /* тонкая линия снизу */
-}
-
-.hero h1 {
-  font-size: 48px;
-  line-height: 1.2;
-  max-width: 800px;                /* ограничиваем ширину заголовка */
-  margin: 0 auto 20px;             /* auto по бокам = по центру */
-}
-
-.hero p {
-  font-size: 18px;
-  color: #555;
-  max-width: 600px;
-  margin: 0 auto 35px;
-}
-
-.hero .button {
-  padding: 16px 40px;              /* кнопка побольше */
-  font-size: 16px;
-}
-
-/* ===== Автомобили ===== */
-.cars {
-  padding: 60px 0;
-}
-
-.cars-list {
-  display: flex;
-  gap: 20px;
-}
-
-.car {
-  width: 25%;               /* 4 карточки = 100% */
-  border: 1px solid #ddd;
-  padding: 15px;
-  border-radius: 10px;
-}
-
-.car img {
-  height: 160px;
-  object-fit: cover;        /* картинка не растягивается */
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-
-.car p {
-  color: #666;
-  margin-bottom: 10px;
-}
-
-.car .price {
-  color: #d62828;      /* красный цвет цены */
-  font-size: 22px;
-  font-weight: bold;
-}
-
-/* ===== Сервис ===== */
-.service {
-  padding: 70px 0;
-  background: white;               /* белый фон */
-  border-top: 1px solid #eee;
-}
-
-.service-inner {
-  display: flex;                   /* текст и фото в ряд */
-  align-items: center;             /* по центру по вертикали */
-  gap: 50px;                       /* расстояние между текстом и фото */
-}
-
-.service-text {
-  width: 50%;                      /* левая половина */
-}
-
-/* Маленькая красная надпись над заголовком */
-.label {
-  color: #d62828;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;             /* расстояние между буквами */
-  margin-bottom: 12px;
-}
-
-.service-text h2 {
-  text-align: left;
-  font-size: 38px;
-  line-height: 1.25;
-  margin-bottom: 20px;
-}
-
-.service-desc {
-  font-size: 17px;
-  color: #555;
-  line-height: 1.6;
-  margin-bottom: 25px;
-}
-
-.service-text ul {
-  list-style: none;
-  margin-bottom: 35px;
-}
-
-/* Каждый пункт списка */
-.service-text li {
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-/* Красная галочка перед пунктом (рисуется через CSS) */
-.service-text li::before {
-  content: "✓";
-  display: inline-block;
-  width: 26px;
-  height: 26px;
-  line-height: 26px;
-  text-align: center;
-  background: #d62828;
-  color: white;
-  border-radius: 50%;              /* круг */
-  font-size: 14px;
-  margin-right: 12px;
-}
-
-.service-photo {
-  width: 50%;                      /* правая половина */
-}
-
-.service-photo img {
-  height: 380px;
-  object-fit: cover;               /* фото не растягивается */
-  border-radius: 12px;
-}
-
-/* ===== Каталог ===== */
+/* =========================
+   БАННЕР СТРАНИЦЫ КАТАЛОГА
+   ========================= */
 .page-banner {
-  background: white;
   padding: 70px 0;
   text-align: center;
   border-bottom: 1px solid #eee;
 }
 
+.page-banner .label {
+  display: block;
+  color: #d62828;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
 .page-banner h1 {
   font-size: 44px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .page-banner p {
@@ -449,65 +139,220 @@ h2 {
   font-size: 18px;
 }
 
-.page-banner .label {
-  color: #d62828;       /* красная надпись сверху */
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+/* =========================
+   КАТАЛОГ АВТОМОБИЛЕЙ
+   ========================= */
+.cars {
+  padding: 60px 0 80px;
 }
 
-/* ===== Подвал ===== */
-.footer {
-  background: #222;
-  color: white;
+.cars h2 {
   text-align: center;
-  padding: 30px 0;
+  font-size: 32px;
+  margin-bottom: 40px;
 }
-/*  Каталог — 8 карточек  */
+
 .cars-list {
   display: flex;
-  flex-wrap: wrap;     /* разрешаем перенос */
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 
 .car {
-  width: calc(25% - 15px);  /* 4 карточки в ряд */
-  border: 1px solid #ddd;
-  padding: 15px;
-  border-radius: 10px;
+  width: calc(25% - 18px);
   background: #fff;
-  transition: 0.3s;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
 }
 
 .car:hover {
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+/* === Картинки — нормальное разрешение === */
+.car img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: #f3f3f3;
+  transition: transform 0.35s ease;
+}
+
+.car:hover img {
+  transform: scale(1.04);
 }
 
 .car h3 {
   font-size: 18px;
+  font-weight: 600;
   margin-bottom: 6px;
+  line-height: 1.3;
 }
 
-.car img {
-  height: 160px;
-  object-fit: cover;
-  border-radius: 8px;
+.car p {
+  color: #666;
+  font-size: 14px;
   margin-bottom: 12px;
 }
 
-<<<<<<< HEAD
-=======
-/* На планшетах и телефонах */
-@media (max-width: 900px) {
+.car .price {
+  color: #d62828;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+/* =========================
+   СЕКЦИЯ СЕРВИС
+   ========================= */
+.service {
+  padding: 80px 0;
+  border-top: 1px solid #eee;
+}
+
+.service-inner {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.service-text {
+  width: 50%;
+}
+
+.label {
+  display: block;
+  color: #d62828;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.service-text h2 {
+  text-align: left;
+  font-size: 36px;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.service-desc {
+  font-size: 17px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.service-text ul {
+  list-style: none;
+  margin-bottom: 35px;
+}
+
+.service-text li {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.service-text li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #d62828;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.service-photo {
+  width: 50%;
+}
+
+.service-photo img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* =========================
+   ПОДВАЛ
+   ========================= */
+.footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 32px 0;
+  font-size: 15px;
+}
+
+/* =========================
+   АДАПТИВ
+   ========================= */
+@media (max-width: 1100px) {
   .car {
-    width: calc(50% - 10px);
+    width: calc(33.333% - 16px);
+  }
+}
+
+@media (max-width: 900px) {
+  .service-inner {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .service-text,
+  .service-photo {
+    width: 100%;
+  }
+
+  .service-photo img {
+    height: 320px;
+  }
+
+  .car {
+    width: calc(50% - 12px);
   }
 }
 
 @media (max-width: 600px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .page-banner h1 {
+    font-size: 32px;
+  }
+
   .car {
     width: 100%;
   }
+
+  .car img {
+    height: 200px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .menu {
+    margin-right: 0;
+  }
 }
->>>>>>> 8fe51980393b701d733a1e7d9c7ea4a41a3cb05b
