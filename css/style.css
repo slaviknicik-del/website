@@ -11,16 +11,15 @@ body {
   font-family: Arial, sans-serif;
   color: #222;
   line-height: 1.5;
-  background: #fff;
 }
 
 a {
   text-decoration: none;
-  color: inherit;
+  color: #222;
 }
 
 img {
-  max-width: 100%;
+  width: 100%;
   display: block;
 }
 
@@ -31,30 +30,30 @@ img {
   padding: 0 20px;
 }
 
+h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
 /* =========================
    КНОПКА
    ========================= */
 .button {
   display: inline-block;
   background: #d62828;
-  color: #fff;
-  padding: 12px 28px;
+  color: white;
+  padding: 12px 24px;
   border-radius: 8px;
-  font-weight: 700;
-  transition: background 0.25s ease;
-}
-
-.button:hover {
-  background: #b51f1f;
+  font-weight: bold;
 }
 
 /* =========================
    ШАПКА
    ========================= */
 .header {
-  padding: 16px 0;
-  border-bottom: 1px solid #e5e5e5;
-  background: #fff;
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
 }
 
 .header-inner {
@@ -65,29 +64,24 @@ img {
 
 .logo {
   font-size: 26px;
-  font-weight: 700;
+  font-weight: bold;
   color: #d62828;
 }
 
 .menu a {
-  margin-right: 22px;
-  font-size: 15px;
-  transition: color 0.2s;
-}
-
-.menu a:hover {
-  color: #d62828;
+  margin-right: 20px;
 }
 
 .menu {
-  margin-right: 20px;
+  margin-right: 30px;
 }
 
 /* =========================
    ГЛАВНЫЙ БАННЕР (HERO)
    ========================= */
 .hero {
-  padding: 100px 0;
+  background: white;
+  padding: 110px 0;
   text-align: center;
   border-bottom: 1px solid #eee;
 }
@@ -107,31 +101,117 @@ img {
 }
 
 .hero .button {
-  padding: 16px 42px;
+  padding: 16px 40px;
   font-size: 16px;
+}
+
+/* =========================
+   СЕКЦИЯ СЕРВИС (главная)
+   ========================= */
+.service {
+  padding: 70px 0;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.service-inner {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.service-text {
+  width: 50%;
+}
+
+.label {
+  color: #d62828;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.service-text h2 {
+  text-align: left;
+  font-size: 38px;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.service-desc {
+  font-size: 17px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.service-text ul {
+  list-style: none;
+  margin-bottom: 35px;
+}
+
+.service-text li {
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.service-text li::before {
+  content: "✓";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  background: #d62828;
+  color: white;
+  border-radius: 50%;
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+.service-photo {
+  width: 50%;
+}
+
+.service-photo img {
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* =========================
+   ПОДВАЛ
+   ========================= */
+.footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 30px 0;
 }
 
 /* =========================
    БАННЕР СТРАНИЦЫ КАТАЛОГА
    ========================= */
 .page-banner {
+  background: white;
   padding: 70px 0;
   text-align: center;
   border-bottom: 1px solid #eee;
 }
 
 .page-banner .label {
-  display: block;
   color: #d62828;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: bold;
   letter-spacing: 2px;
   margin-bottom: 12px;
 }
 
 .page-banner h1 {
   font-size: 44px;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 .page-banner p {
@@ -140,16 +220,10 @@ img {
 }
 
 /* =========================
-   КАТАЛОГ АВТОМОБИЛЕЙ
+   КАТАЛОГ (новый стиль)
    ========================= */
 .cars {
   padding: 60px 0 80px;
-}
-
-.cars h2 {
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 40px;
 }
 
 .cars-list {
@@ -174,7 +248,6 @@ img {
   transform: translateY(-5px);
 }
 
-/* === Картинки — нормальное разрешение === */
 .car img {
   width: 100%;
   height: 180px;
@@ -211,97 +284,6 @@ img {
 }
 
 /* =========================
-   СЕКЦИЯ СЕРВИС
-   ========================= */
-.service {
-  padding: 80px 0;
-  border-top: 1px solid #eee;
-}
-
-.service-inner {
-  display: flex;
-  align-items: center;
-  gap: 50px;
-}
-
-.service-text {
-  width: 50%;
-}
-
-.label {
-  display: block;
-  color: #d62828;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.service-text h2 {
-  text-align: left;
-  font-size: 36px;
-  line-height: 1.25;
-  margin-bottom: 18px;
-}
-
-.service-desc {
-  font-size: 17px;
-  color: #555;
-  line-height: 1.6;
-  margin-bottom: 28px;
-}
-
-.service-text ul {
-  list-style: none;
-  margin-bottom: 35px;
-}
-
-.service-text li {
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-}
-
-.service-text li::before {
-  content: "✓";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  background: #d62828;
-  color: #fff;
-  border-radius: 50%;
-  font-size: 14px;
-  margin-right: 12px;
-  flex-shrink: 0;
-}
-
-.service-photo {
-  width: 50%;
-}
-
-.service-photo img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  border-radius: 14px;
-}
-
-/* =========================
-   ПОДВАЛ
-   ========================= */
-.footer {
-  background: #222;
-  color: #fff;
-  text-align: center;
-  padding: 32px 0;
-  font-size: 15px;
-}
-
-/* =========================
    АДАПТИВ
    ========================= */
 @media (max-width: 1100px) {
@@ -313,16 +295,11 @@ img {
 @media (max-width: 900px) {
   .service-inner {
     flex-direction: column;
-    gap: 40px;
   }
 
   .service-text,
   .service-photo {
     width: 100%;
-  }
-
-  .service-photo img {
-    height: 320px;
   }
 
   .car {
@@ -331,14 +308,6 @@ img {
 }
 
 @media (max-width: 600px) {
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .page-banner h1 {
-    font-size: 32px;
-  }
-
   .car {
     width: 100%;
   }
@@ -347,12 +316,11 @@ img {
     height: 200px;
   }
 
-  .header-inner {
-    flex-direction: column;
-    gap: 15px;
+  .hero h1 {
+    font-size: 34px;
   }
 
-  .menu {
-    margin-right: 0;
+  .page-banner h1 {
+    font-size: 32px;
   }
 }
