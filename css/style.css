@@ -82,6 +82,8 @@ h2 {
 .header {
   padding: 15px 0;
   border-bottom: 1px solid #ddd;
+  background: #fff;
+  width: 100%;
 }
 
 .header-inner {
@@ -95,6 +97,7 @@ h2 {
   font-size: 26px;
   font-weight: bold;
   color: #d62828;
+  flex-shrink: 0;
 }
 
 .menu {
@@ -116,6 +119,11 @@ h2 {
 /* Активный пункт только красный, без жирного шрифта, чтобы меню не двигалось */
 .menu a.active {
   color: #d62828;
+}
+
+.header .button {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* =========================
@@ -232,6 +240,7 @@ h2 {
   color: white;
   text-align: center;
   padding: 30px 20px;
+  width: 100%;
 }
 
 /* =========================
@@ -307,6 +316,12 @@ h2 {
   font-size: 19px;
   font-weight: 700;
   margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.car .button {
+  text-align: center;
+  width: 100%;
 }
 
 /* ГЛАВНАЯ: карточки меньше (на компьютере 4 в ряд) */
@@ -338,6 +353,7 @@ h2 {
 
 .cars-main .car .price {
   font-size: 17px;
+  margin-bottom: 0;
 }
 
 /* =========================
@@ -716,6 +732,12 @@ h2 {
   .car .price,
   .cars-main .car .price {
     font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .car .button {
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   /* ИНФО-КАРТОЧКИ: на всю ширину экрана на телефоне */
