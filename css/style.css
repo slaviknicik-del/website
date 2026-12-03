@@ -326,14 +326,14 @@ h2 {
 }
 
 .cars-main .car img {
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 4 / 3;
   margin-bottom: 10px;
-  object-position: center 65%;
+  object-fit: cover;
+  object-position: center;
 }
 
-/* BMW вертикальное фото: сдвигаем кадр на машину */
 .cars-main .car:nth-child(1) img {
-  object-position: center 78%;
+  object-position: center;
 }
 
 .cars-main .car h3 {
@@ -577,6 +577,7 @@ h2 {
 
   .cars-main .car img {
     aspect-ratio: 4 / 3;
+    object-position: center;
   }
 
   .info-card,
@@ -689,10 +690,11 @@ h2 {
     aspect-ratio: 4 / 3;
     margin-bottom: 8px;
     border-radius: 8px;
+    object-position: center;
   }
 
   .cars-main .car:nth-child(1) img {
-    object-position: center 70%;
+    object-position: center;
   }
 
   .car h3,
