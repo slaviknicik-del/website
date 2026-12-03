@@ -10,6 +10,7 @@
 /* Полоса прокрутки всегда на месте: меню не прыгает между страницами */
 html {
   overflow-y: scroll;
+  overflow-x: clip;
 }
 
 body {
@@ -19,6 +20,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 a {
@@ -89,20 +91,6 @@ h2 {
   min-height: 40px;
 }
 
-.menu {
-  display: flex;
-  align-items: center;
-}
-
-.menu a {
-  white-space: nowrap;
-  font-weight: normal;
-}
-
-.menu a:last-child {
-  margin-right: 0;
-}
-
 .logo {
   font-size: 26px;
   font-weight: bold;
@@ -110,11 +98,19 @@ h2 {
 }
 
 .menu {
+  display: flex;
+  align-items: center;
   margin-right: 30px;
 }
 
 .menu a {
   margin-right: 20px;
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+.menu a:last-child {
+  margin-right: 0;
 }
 
 /* Активный пункт только красный, без жирного шрифта, чтобы меню не двигалось */
@@ -287,7 +283,7 @@ h2 {
   aspect-ratio: 4 / 3;
   height: auto;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: center;
   border-radius: 10px;
   margin-bottom: 12px;
   background: #f3f3f3;
@@ -332,10 +328,6 @@ h2 {
   object-position: center;
 }
 
-.cars-main .car:nth-child(1) img {
-  object-position: center;
-}
-
 .cars-main .car h3 {
   font-size: 15px;
 }
@@ -353,6 +345,7 @@ h2 {
    ========================= */
 .section {
   padding: 60px 0;
+  width: 100%;
 }
 
 .section-gray {
@@ -363,10 +356,12 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
+  width: 100%;
 }
 
 .info-card {
   width: calc(25% - 15px);
+  min-width: 0;
   background: #fff;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
@@ -399,6 +394,7 @@ h2 {
 
 .text-block {
   max-width: 800px;
+  width: 100%;
 }
 
 .text-block h2 {
@@ -566,7 +562,6 @@ h2 {
     width: calc(50% - 10px);
   }
 
-  /* Главная: 2 в ряд */
   .cars-main .cars-list {
     max-width: 100%;
   }
@@ -666,9 +661,21 @@ h2 {
 
   h2 {
     font-size: 28px;
+    margin-bottom: 22px;
   }
 
-  /* КАТАЛОГ И ГЛАВНАЯ: по 2 в ряд, читаемый текст */
+  .text-block h2 {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .text-block p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  /* КАТАЛОГ И ГЛАВНАЯ: по 2 в ряд, фото без обрезки по краям */
   .cars {
     padding: 30px 0 50px;
   }
@@ -690,10 +697,7 @@ h2 {
     aspect-ratio: 4 / 3;
     margin-bottom: 8px;
     border-radius: 8px;
-    object-position: center;
-  }
-
-  .cars-main .car:nth-child(1) img {
+    object-fit: cover;
     object-position: center;
   }
 
@@ -714,10 +718,16 @@ h2 {
     font-size: 16px;
   }
 
-  /* ИНФО-КАРТОЧКИ */
+  /* ИНФО-КАРТОЧКИ: на всю ширину экрана на телефоне */
+  .info-grid,
+  .info-grid-3 {
+    gap: 12px;
+  }
+
   .info-card,
   .info-grid-3 .info-card {
     width: 100%;
+    padding: 18px 16px;
   }
 
   /* КОНТАКТЫ: карточки друг под другом */
