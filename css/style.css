@@ -1,18 +1,12 @@
-/* =========================
-   ОБЩИЕ НАСТРОЙКИ
-   ========================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
-/* Полоса прокрутки всегда на месте: меню не прыгает между страницами */
 html {
   overflow-y: scroll;
   overflow-x: clip;
 }
-
 body {
   font-family: Arial, sans-serif;
   color: #222;
@@ -22,158 +16,134 @@ body {
   flex-direction: column;
   overflow-x: clip;
 }
-
 a {
   text-decoration: none;
   color: #222;
   -webkit-tap-highlight-color: transparent;
 }
-
-/* Без анимаций при нажатии и наведении */
-*,
-*::before,
-*::after {
-  transition: none !important;
-  animation: none !important;
-}
-
-a:active,
-button:active,
-.car:active,
-.button:active,
-.btn-small:active {
-  transform: none;
-  opacity: 1;
-}
-
 img {
-  width: 100%;
   display: block;
+  width: 100%;
 }
-
 .container {
   width: 1100px;
   max-width: 100%;
   margin: 0 auto;
   padding: 0 20px;
 }
-
 h2 {
   text-align: center;
   font-size: 32px;
   margin-bottom: 30px;
 }
-
-/* =========================
-   КНОПКА
-   ========================= */
-.button {
+/*КНОПКИ*/
+.button,
+.btn-small {
   display: inline-block;
   background: #d62828;
-  color: white;
-  padding: 12px 24px;
+  color: #fff;
   border-radius: 8px;
   font-weight: bold;
 }
-
-/* =========================
-   ШАПКА
-   ========================= */
-.header {
-  padding: 15px 0;
-  border-bottom: 1px solid #ddd;
-  background: #fff;
-  width: 100%;
+.button {
+  padding: 12px 24px;
 }
-
+.btn-small {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+/*ШАПКА*/
+.header {
+  width: 100%;
+  padding: 15px 0;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 40px;
 }
-
 .logo {
+  color: #d62828;
   font-size: 26px;
   font-weight: bold;
-  color: #d62828;
   flex-shrink: 0;
 }
-
 .menu {
   display: flex;
   align-items: center;
   margin-right: 30px;
 }
-
 .menu a {
   margin-right: 20px;
   white-space: nowrap;
-  font-weight: normal;
 }
-
 .menu a:last-child {
   margin-right: 0;
 }
-
-/* Активный пункт только красный, без жирного шрифта, чтобы меню не двигалось */
-.menu a.active {
+.menu a.active,
+.contact-info a,
+.contact-card a {
   color: #d62828;
 }
-
 .header .button {
   flex-shrink: 0;
   white-space: nowrap;
 }
-
-/* =========================
-   ГЛАВНЫЙ БАННЕР
-   ========================= */
-.hero {
-  background: white;
-  padding: 110px 0;
+/*БАННЕРЫ*/
+.hero,
+.page-banner {
+  background: #fff;
   text-align: center;
   border-bottom: 1px solid #eee;
 }
-
+.hero {
+  padding: 110px 0;
+}
 .hero h1 {
-  font-size: 48px;
-  line-height: 1.2;
   max-width: 800px;
   margin: 0 auto 20px;
+  font-size: 48px;
+  line-height: 1.2;
 }
-
 .hero p {
-  font-size: 18px;
-  color: #555;
   max-width: 600px;
   margin: 0 auto 35px;
+  font-size: 18px;
+  color: #555;
 }
-
 .hero .button {
   padding: 16px 40px;
   font-size: 16px;
 }
-
-/* =========================
-   СЕКЦИЯ СЕРВИС
-   ========================= */
+.page-banner {
+  padding: 70px 0;
+}
+.page-banner h1 {
+  font-size: 44px;
+  margin-bottom: 15px;
+}
+.page-banner p {
+  font-size: 18px;
+  color: #555;
+}
+/*СЕКЦИЯ СЕРВИС*/
 .service {
   padding: 70px 0;
-  background: white;
+  background: #fff;
   border-top: 1px solid #eee;
 }
-
 .service-inner {
   display: flex;
   align-items: center;
   gap: 50px;
 }
-
-.service-text {
+.service-text,
+.service-photo {
   width: 50%;
 }
-
 .label {
   color: #d62828;
   font-size: 14px;
@@ -181,32 +151,27 @@ h2 {
   letter-spacing: 2px;
   margin-bottom: 12px;
 }
-
 .service-text h2 {
   text-align: left;
   font-size: 38px;
   line-height: 1.25;
   margin-bottom: 20px;
 }
-
 .service-desc {
   font-size: 17px;
   color: #555;
   line-height: 1.6;
   margin-bottom: 25px;
 }
-
 .service-text ul {
   list-style: none;
   margin-bottom: 35px;
 }
-
 .service-text li {
   font-size: 17px;
   font-weight: bold;
   margin-bottom: 14px;
 }
-
 .service-text li::before {
   content: "✓";
   display: inline-block;
@@ -220,247 +185,213 @@ h2 {
   font-size: 14px;
   margin-right: 12px;
 }
-
-.service-photo {
-  width: 50%;
-}
-
 .service-photo img {
   height: 380px;
   object-fit: cover;
   border-radius: 12px;
 }
-
-/* =========================
-   ПОДВАЛ (всегда внизу экрана)
-   ========================= */
-.footer {
-  margin-top: auto;
-  background: #222;
-  color: white;
-  text-align: center;
-  padding: 30px 20px;
-  width: 100%;
-}
-
-/* =========================
-   БАННЕР СТРАНИЦЫ (каталог, контакты и т.д.)
-   ========================= */
-.page-banner {
-  background: white;
-  padding: 70px 0;
-  text-align: center;
-  border-bottom: 1px solid #eee;
-}
-
-.page-banner h1 {
-  font-size: 44px;
-  margin-bottom: 15px;
-}
-
-.page-banner p {
-  color: #555;
-  font-size: 18px;
-}
-
-/* =========================
-   КАРТОЧКИ АВТОМОБИЛЕЙ
-   ========================= */
+/*  АВТОМОБИЛИ*/
 .cars {
   padding: 60px 0 80px;
 }
-
 .cars-list {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
 }
-
 .car {
   width: calc(25% - 15px);
   min-width: 0;
+  padding: 12px;
   background: #fff;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
-  padding: 12px;
   display: flex;
   flex-direction: column;
 }
-
 .car img {
-  width: 100%;
   aspect-ratio: 4 / 3;
-  height: auto;
   object-fit: cover;
   object-position: center;
   border-radius: 10px;
   margin-bottom: 12px;
   background: #f3f3f3;
 }
-
 .car h3 {
   font-size: 17px;
   font-weight: 600;
-  margin-bottom: 5px;
   line-height: 1.3;
+  margin-bottom: 5px;
 }
-
 .car p {
-  color: #666;
   font-size: 13px;
+  color: #666;
   margin-bottom: 10px;
 }
-
 .car .price {
   color: #d62828;
   font-size: 19px;
   font-weight: 700;
-  margin-top: auto;
-  margin-bottom: 12px;
+  margin: auto 0 12px;
 }
-
 .car .button {
-  text-align: center;
   width: 100%;
+  text-align: center;
 }
-
-/* ГЛАВНАЯ: карточки меньше (на компьютере 4 в ряд) */
+/* Карточки на главной */
 .cars-main .cars-list {
   max-width: 780px;
   margin: 0 auto;
   gap: 14px;
 }
-
 .cars-main .car {
   width: calc(25% - 11px);
   padding: 8px;
 }
-
 .cars-main .car img {
-  aspect-ratio: 4 / 3;
   margin-bottom: 10px;
-  object-fit: cover;
-  object-position: center;
 }
-
 .cars-main .car h3 {
   font-size: 15px;
 }
-
 .cars-main .car p {
   font-size: 12px;
 }
-
 .cars-main .car .price {
   font-size: 17px;
   margin-bottom: 0;
 }
-
-/* =========================
-   ИНФО-КАРТОЧКИ И ТЕКСТ
-   ========================= */
+/*ИНФОРМАЦИОННЫЕ БЛОКИ */
 .section {
-  padding: 60px 0;
   width: 100%;
+  padding: 60px 0;
 }
-
 .section-gray {
   background: #f7f7f7;
 }
-
 .info-grid {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  width: 100%;
 }
-
 .info-card {
   width: calc(25% - 15px);
   min-width: 0;
+  padding: 22px;
   background: #fff;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
-  padding: 22px;
   display: flex;
   flex-direction: column;
 }
-
 .info-grid-3 .info-card {
   width: calc(33.333% - 14px);
 }
-
 .info-card h3 {
   font-size: 18px;
   margin-bottom: 8px;
 }
-
 .info-card p {
   color: #666;
   font-size: 14px;
   margin-bottom: 12px;
 }
-
 .info-card .info-price {
   color: #d62828;
-  font-weight: 700;
   font-size: 18px;
+  font-weight: 700;
   margin: auto 0 0;
 }
-
 .text-block {
-  max-width: 800px;
   width: 100%;
+  max-width: 800px;
 }
-
 .text-block h2 {
   text-align: left;
 }
-
 .text-block p {
   font-size: 17px;
   color: #444;
   line-height: 1.7;
   margin-bottom: 16px;
 }
-
-/* =========================
-   ФОРМА СВЯЗИ
-   ========================= */
+/*  КОНТАКТЫ*/
 .contact-grid {
   display: flex;
-  gap: 50px;
   align-items: flex-start;
+  gap: 50px;
 }
-
 .contact-info,
 .contact-form {
   width: 50%;
 }
-
 .contact-info h2,
 .contact-form h2 {
   text-align: left;
   font-size: 28px;
 }
-
 .contact-info p {
   font-size: 17px;
-  margin-bottom: 18px;
   color: #444;
+  margin-bottom: 18px;
 }
-
-.contact-info a {
-  color: #d62828;
+.contact-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
 }
-
+.contact-center {
+  text-align: center;
+}
+.contact-card {
+  width: calc(33.333% - 14px);
+  min-width: 0;
+  padding: 30px 20px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+  font-size: 15px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.contact-card b {
+  font-size: 20px;
+  color: #222;
+}
+.contact-card a {
+  font-weight: bold;
+}
+.contact-icon {
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 26px;
+  text-align: center;
+  background: #fdecec;
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+.contact-main {
+  font-size: 22px;
+}
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
 .contact-form label {
   display: block;
-  font-weight: bold;
   font-size: 14px;
+  font-weight: bold;
   margin-bottom: 14px;
 }
-
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
@@ -473,178 +404,79 @@ h2 {
   font-family: inherit;
   font-size: 15px;
 }
-
 .contact-form button {
   border: none;
   cursor: pointer;
   font-size: 16px;
 }
-
-/* =========================
-   КОНТАКТЫ (карточки)
-   ========================= */
-.contact-center {
-  text-align: center;
-}
-
-.contact-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
-
-.contact-card {
-  width: calc(33.333% - 14px);
-  min-width: 0;
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 16px;
+.footer {
+  width: 100%;
+  margin-top: auto;
   padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: #555;
-  font-size: 15px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-}
-
-.contact-icon {
-  width: 56px;
-  height: 56px;
-  line-height: 56px;
-  font-size: 26px;
+  background: #222;
+  color: white;
   text-align: center;
-  background: #fdecec;
-  border-radius: 50%;
-  margin-bottom: 4px;
 }
-
-.contact-card b {
-  font-size: 20px;
-  color: #222;
-}
-
-.contact-card a {
-  color: #d62828;
-  font-weight: bold;
-}
-
-.contact-main {
-  font-size: 22px;
-}
-
-.contact-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.contact-card .btn-small,
-.btn-small {
-  background: #d62828;
-  color: #fff;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 15px;
-}
-
-/* =========================
-   АДАПТИВ: ПЛАНШЕТ (до 1100px)
-   ========================= */
 @media (max-width: 1100px) {
   .car {
     width: calc(33.333% - 14px);
   }
 }
-
-/* =========================
-   АДАПТИВ: ПЛАНШЕТ (до 900px)
-   ========================= */
 @media (max-width: 900px) {
-  .service-inner {
-    flex-direction: column;
-  }
-
-  .service-text,
-  .service-photo {
-    width: 100%;
-  }
-
-  .car {
-    width: calc(50% - 10px);
-  }
-
-  .cars-main .cars-list {
-    max-width: 100%;
-  }
-
-  .cars-main .car {
-    width: calc(50% - 7px);
-  }
-
-  .cars-main .car img {
-    aspect-ratio: 4 / 3;
-    object-position: center;
-  }
-
-  .info-card,
-  .info-grid-3 .info-card {
-    width: calc(50% - 10px);
-  }
-
+  .service-inner,
   .contact-grid {
     flex-direction: column;
-    gap: 30px;
   }
-
+  .service-text,
+  .service-photo,
   .contact-info,
   .contact-form {
     width: 100%;
   }
-
+  .contact-grid {
+    gap: 30px;
+  }
+  .car {
+    width: calc(50% - 10px);
+  }
+  .cars-main .cars-list {
+    max-width: 100%;
+  }
+  .cars-main .car {
+    width: calc(50% - 7px);
+  }
+  .info-card,
+  .info-grid-3 .info-card {
+    width: calc(50% - 10px);
+  }
   .contact-card {
     width: calc(50% - 10px);
   }
 }
-
-/* =========================
-   АДАПТИВ: ТЕЛЕФОН (до 600px)
-   ========================= */
 @media (max-width: 600px) {
+  /* Баннеры */
   .hero {
     padding: 60px 0;
   }
-
-  .hero h1 {
-    font-size: 32px;
-  }
-
-  .page-banner {
-    padding: 45px 0;
-  }
-
+  .hero h1,
   .page-banner h1 {
     font-size: 32px;
   }
-
+  .page-banner {
+    padding: 45px 0;
+  }
   .page-banner p {
     font-size: 16px;
   }
-
+  /* Шапка */
   .header-inner {
     flex-wrap: wrap;
     gap: 10px;
   }
-
   .header .button {
     padding: 9px 16px;
     font-size: 14px;
   }
-
   .menu {
     order: 3;
     width: 100%;
@@ -653,115 +485,90 @@ h2 {
     justify-content: space-between;
     row-gap: 6px;
   }
-
   .menu a {
     margin-right: 0;
     font-size: 14px;
   }
-
+  /* Сервис */
   .service {
     padding: 45px 0;
   }
-
   .service-text h2 {
     font-size: 28px;
   }
-
   .service-photo img {
     height: 250px;
   }
-
+  /* Секции */
   .section {
     padding: 40px 0;
   }
-
   h2 {
     font-size: 28px;
     margin-bottom: 22px;
   }
-
   .text-block h2 {
     font-size: 24px;
     margin-bottom: 14px;
   }
-
   .text-block p {
     font-size: 15px;
     line-height: 1.55;
     margin-bottom: 14px;
   }
-
-  /* КАТАЛОГ И ГЛАВНАЯ: по 2 в ряд, фото без обрезки по краям */
+  /* Автомобили: 2 в ряд */
   .cars {
     padding: 30px 0 50px;
   }
-
   .cars-list,
   .cars-main .cars-list {
     gap: 10px;
   }
-
   .car,
   .cars-main .car {
     width: calc(50% - 5px);
     padding: 8px;
     border-radius: 12px;
   }
-
-  .car img,
-  .cars-main .car img {
-    aspect-ratio: 4 / 3;
+  .car img {
     margin-bottom: 8px;
     border-radius: 8px;
-    object-fit: cover;
-    object-position: center;
   }
-
   .car h3,
   .cars-main .car h3 {
     font-size: 15px;
     margin-bottom: 4px;
   }
-
   .car p,
   .cars-main .car p {
     font-size: 12px;
     margin-bottom: 6px;
   }
-
   .car .price,
   .cars-main .car .price {
     font-size: 16px;
     margin-bottom: 8px;
   }
-
   .car .button {
     padding: 8px 10px;
     font-size: 13px;
   }
-
-  /* ИНФО-КАРТОЧКИ: на всю ширину экрана на телефоне */
   .info-grid,
   .info-grid-3 {
     gap: 12px;
   }
-
   .info-card,
   .info-grid-3 .info-card {
     width: 100%;
     padding: 18px 16px;
   }
-
-  /* КОНТАКТЫ: карточки друг под другом */
   .contact-card {
     width: 100%;
     padding: 24px 16px;
   }
-
   .contact-main {
     font-size: 24px;
   }
-
   .btn-small {
     padding: 12px 22px;
   }
